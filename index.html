@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singkong Quality Control System - Interactive Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        <div class="bg-blob blob-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🌾</span>
+                <h1>Viscosity Analyzer</h1>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Statistik Utama</a>
+                <a href="#analytics" class="nav-link">Data Analitik </a>
+                <a href="#team" class="nav-link">Tim Pengembang</a>
+            </div>
+            <button class="menu-toggle">☰</button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Cassava Starch Viscosity Logger</h1>
+                <p>Apakah ambang viskositas berkorelasi dengan skor tekstur akhir >8?</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('#analytics')">Mulai Analisis</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1">
+                    <span class="icon">💧</span>
+                    <p>Viskositas</p>
+                </div>
+                <div class="floating-card card-2">
+                    <span class="icon">🌾</span>
+                    <p>Pati</p>
+                </div>
+                <div class="floating-card card-3">
+                    <span class="icon">🧪</span>
+                    <p>pH</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Stats Section -->
+        <section class="stats-section" id="home">
+            <h2 class="section-title">📊 Statistik Utama</h2>
+            <div class="stats-grid">
+                <div class="stat-card clickable" onclick="showDetailModal('viskositas')">
+                    <div class="stat-icon">💧</div>
+                    <div class="stat-content">
+                        <span class="stat-label">Viskositas Total</span>
+                        <span class="stat-value" id="visk-value">28.04</span>
+                        <span class="stat-unit">Ribu Unit</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="bar-fill" style="width: 75%;"></div>
+                    </div>
+                    <span class="click-hint">→ Klik untuk detail</span>
+                </div>
+
+                <div class="stat-card clickable" onclick="showDetailModal('pati')">
+                    <div class="stat-icon">🌾</div>
+                    <div class="stat-content">
+                        <span class="stat-label">Konsentrasi Pati</span>
+                        <span class="stat-value" id="pati-value">1.08</span>
+                        <span class="stat-unit">%</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="bar-fill" style="width: 45%;"></div>
+                    </div>
+                    <span class="click-hint">→ Klik untuk detail</span>
+                </div>
+
+                <div class="stat-card clickable" onclick="showDetailModal('ph')">
+                    <div class="stat-icon">🧪</div>
+                    <div class="stat-content">
+                        <span class="stat-label">Nilai pH</span>
+                        <span class="stat-value" id="ph-value">4.26</span>
+                        <span class="stat-unit">Unit pH</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="bar-fill" style="width: 60%;"></div>
+                    </div>
+                    <span class="click-hint">→ Klik untuk detail</span>
+                </div>
+
+                <div class="stat-card clickable" onclick="showDetailModal('suhu')">
+                    <div class="stat-icon">❄️</div>
+                    <div class="stat-content">
+                        <span class="stat-label">Suhu Optimal</span>
+                        <span class="stat-value" id="suhu-value">39.98</span>
+                        <span class="stat-unit">°C</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="bar-fill" style="width: 55%;"></div>
+                    </div>
+                    <span class="click-hint">→ Klik untuk detail</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Question Box -->
+        <section class="question-box">
+            <div class="question-content">
+                <h2>❓ Pertanyaan Penelitian</h2>
+                <p class="question-text">Apakah Ambang Viskositas Berkorelasi dengan Skor Tekstur Akhir >8?</p>
+                <div class="answer-box">
+                    <div class="answer-badge positive">
+                        <span class="badge-icon">✓</span>
+                        <span class="badge-text">KORELASI POSITIF TERDETEKSI</span>
+                    </div>
+                    <p class="answer-detail">Data menunjukkan bahwa viskositas rendah memiliki 63 sampel yang tidak lolos QC dan viskositas tinggi memiliki 25 sampel yang lolos QC serta 12 sampel tidak lolos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Tabs & Charts -->
+        <section class="analytics-section" id="analytics">
+            <h2 class="section-title">📈 Analitik Mendalam</h2>
+            
+            <div class="tab-container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="switchTab('chart1')">📊 Tekstur Sempurna</button>
+                    <button class="tab-btn" onclick="switchTab('chart2')">📉 Persentase Lolos</button>
+                    <button class="tab-btn" onclick="switchTab('chart3')">🔗 Korelasi Data</button>
+                </div>
+
+                <div class="tab-content">
+                    <div id="chart1" class="chart-box active">
+                        <div class="chart-header">
+                            <h3>Jumlah Tekstur Sempurna per Skor</h3>
+                            <div class="chart-controls">
+                                <button class="chart-btn" onclick="downloadChart('chart1')">📥 Download</button>
+                                <button class="chart-btn" onclick="zoomChart('chart1')">🔍 Zoom</button>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper" id="canvas1-container">
+                            <canvas id="canvas1"></canvas>
+                        </div>
+                        <div class="chart-info">
+                            <p>📌 Skor 7 mendominasi penilaian tekstur hasil dengan 21 sampel</p>
+                        </div>
+                    </div>
+
+                    <div id="chart2" class="chart-box">
+                        <div class="chart-header">
+                            <h3>Persentase Lolos Target per Kategori</h3>
+                            <div class="chart-controls">
+                                <button class="chart-btn" onclick="downloadChart('chart2')">📥 Download</button>
+                                <button class="chart-btn" onclick="zoomChart('chart2')">🔍 Zoom</button>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper" id="canvas2-container">
+                            <canvas id="canvas2"></canvas>
+                        </div>
+                        <div class="chart-info">
+                            <p>📌 Suhu dan konsentrasi yang pas menunjukkan hasil tekstur akhir > 8</p>
+                        </div>
+                    </div>
+
+                    <div id="chart3" class="chart-box">
+                        <div class="chart-header">
+                            <h3>Korelasi Viskositas dengan Status QC</h3>
+                            <div class="chart-controls">
+                                <button class="chart-btn" onclick="downloadChart('chart3')">📥 Download</button>
+                                <button class="chart-btn" onclick="zoomChart('chart3')">🔍 Zoom</button>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper" id="canvas3-container">
+                            <canvas id="canvas3"></canvas>
+                        </div>
+                        <div class="chart-info">
+                            <p>📌 Ambang tinggi menunjukkan 25 sampel lolos, ambang rendah 63 sampel lolos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </section>
+
+        <!-- Interactive Data Table -->
+        <section class="data-section">
+            <h2 class="section-title">📋 Tabel Data Interaktif</h2>
+            
+            <div class="table-controls">
+                <input type="text" id="searchInput" placeholder="🔍 Cari data..." onkeyup="filterTable()">
+                <button class="btn btn-small" onclick="sortTable('asc')">📈 Urutkan Naik</button>
+                <button class="btn btn-small" onclick="sortTable('desc')">📉 Urutkan Turun</button>
+                <button class="btn btn-small" onclick="exportTableToCSV()">💾 Export CSV</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>Skor</th>
+                            <th>Unit</th>
+                            <th>Kategori Viskositas</th>
+                            <th>Status QC</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="table-row" onclick="highlightRow(this)">
+                            <td>4</td>
+                            <td>16</td>
+                            <td><span class="badge low">Rendah</span></td>
+                            <td><span class="badge success">Tidak Lolos</span></td>
+                            <td><button class="action-btn" onclick="viewDetails('row1')">👁️ Lihat</button></td>
+                        </tr>
+                        <tr class="table-row" onclick="highlightRow(this)">
+                            <td>5</td>
+                            <td>11</td>
+                            <td><span class="badge low">Rendah</span></td>
+                            <td><span class="badge success">Tidak Lolos</span></td>
+                            <td><button class="action-btn" onclick="viewDetails('row2')">👁️ Lihat</button></td>
+                        </tr>
+                        <tr class="table-row" onclick="highlightRow(this)">
+                            <td>6</td>
+                            <td>11</td>
+                            <td><span class="badge medium">Sedang</span></td>
+                            <td><span class="badge success">Tidak Lolos</span></td>
+                            <td><button class="action-btn" onclick="viewDetails('row3')">👁️ Lihat</button></td>
+                        </tr>
+                        <tr class="table-row" onclick="highlightRow(this)">
+                            <td>7</td>
+                            <td>21</td>
+                            <td><span class="badge high">Tinggi</span></td>
+                            <td><span class="badge success">Tidak Lolos</span></td>
+                            <td><button class="action-btn" onclick="viewDetails('row4')">👁️ Lihat</button></td>
+                        </tr>
+                        <tr class="table-row" onclick="highlightRow(this)">
+                            <td>8</td>
+                            <td>16</td>
+                            <td><span class="badge high">Tinggi</span></td>
+                            <td><span class="badge success">Tidak Lolos</span></td>
+                            <td><button class="action-btn" onclick="viewDetails('row5')">👁️ Lihat</button></td>
+                        </tr>
+                        <tr class="table-row" onclick="highlightRow(this)">
+                            <td>9</td>
+                            <td>13</td>
+                            <td><span class="badge high">Tinggi</span></td>
+                            <td><span class="badge warning">Lolos</span></td>
+                            <td><button class="action-btn" onclick="viewDetails('row6')">👁️ Lihat</button></td>
+                        </tr>
+                        <tr class="table-row" onclick="highlightRow(this)">
+                            <td>10</td>
+                            <td>11</td>
+                            <td><span class="badge high">Tinggi</span></td>
+                            <td><span class="badge warning">Lolos</span></td>
+                            <td><button class="action-btn" onclick="viewDetails('row7')">👁️ Lihat</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Insights Section -->
+        <section class="insights-section">
+            <h2 class="section-title">💡 Insight & Rekomendasi</h2>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <div class="insight-number">01</div>
+                    <h3>Korelasi Positif Kuat</h3>
+                    <p>Viskositas tinggi menghasilkan banyak sampel LOLOS (25 Sampel), Viskositas rendah menghasilkan banyak sampel TIDAK LOLOS (63 sampel).</p>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-number">02</div>
+                    <h3>Presentase Lolos</h3>
+                    <p>Presentase lolos yang memenuhi skor >8 hanya 25%, sehingga kualitas masih perlu ditingkatkan</p>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-number">03</div>
+                    <h3>Monitoring Batch</h3>
+                    <p>Tingkatkan monitoring batch terutama pada kategori viskositas rendah karena menjadi penyebab utama kegagalan QC</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modals -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button class="fab" onclick="toggleFabMenu()">⚙️</button>
+    <div class="fab-menu" id="fabMenu">
+        <a href="#" onclick="downloadAllData()" class="fab-item" title="Download Semua Data">📥</a>
+        <a href="#" onclick="printReport()" class="fab-item" title="Print Report">🖨️</a>
+    </div>
+
+   <section id="team" class="team-section">
+            <h2 class="section-title">👨‍💻 Tim Pengembang</h2>
+            <div class="team-grid">
+                
+                                <div class="team-member-card">
+                    <div class="member-photo-container">
+<img src="foto najma.jpeg"> 
+                    </div>
+                    <h3>Najma</h3>
+                    <p class="role">F3401241030</p>
+                    <p class="desc">Bertanggung jawab atas kualitas bahan baku informasi, serta memastikan data mentah telah diproses, dibersihkan, dan divalidasi sebelum divisualisasikan.</p>
+                </div>
+
+                                <div class="team-member-card">
+                    <div class="member-photo-container">
+<img src="foto silas.jpeg">
+                    </div>
+                    <h3>Silas</h3>
+                    <p class="role">F3401241039</p>
+                    <p class="desc">Bertanggung jawab mengubah data angka menjadi wawasan visual yang mudah dipahami, dengan menggunakan tools Power BI untuk menyajikan grafik yang dinamis dan interaktif.</p>
+                </div>
+
+                                                                        <div class="team-member-card">
+                                                                        <div class="member-photo-container">
+<img src="foto zaky.jpg" alt="Foto Zaky">
+                                                                        </div>
+                                                                        <h3>Zaky</h3>
+                                                                        <p class="role">F3401241010</p>
+                                                                        <p class="desc">Bertanggung jawab membangun struktur website yang menjadi "rumah" bagi seluruh informasi proyek, serta membuat antarmuka website dan mengintegrasikan hasil kerja tim lain ke dalamnya.</p>
+                                                                        </div>
+                                                                        </div>
+                                                                        </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Sistem Kontrol Kualitas Singkong | Projek Akhir Semester TIK</p>
+        <p>Made by Cassava Team</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
